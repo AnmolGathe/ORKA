@@ -1,0 +1,10 @@
+fastapi
+uvicorn[standard]
+sqlalchemy
+psycopg[binary]
+asyncpg
+redis
+pydantic
+pydantic-settings
+alembic
+structlog

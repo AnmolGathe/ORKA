@@ -1,0 +1,19 @@
+| Keyword           | Meaning                                                                                                                                           |
+| ----------------- | ------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `async`           | Declares a function that can pause and later resume.                                                                                              |
+| `await`           | Pause **this coroutine** until an awaitable completes, allowing the event loop to run other coroutines in the meantime.                           |
+| `asyncio.sleep()` | An awaitable that tells the event loop, "Resume me after this delay." It does **not** block the thread.                                           |
+| `time.sleep()`    | Blocks the entire thread for the specified duration.                                                                                              |
+| Event loop        | The scheduler that repeatedly picks a ready coroutine, runs it until it finishes or reaches an `await`, then switches to another ready coroutine. |
+
+The biggest realization is that await does not itself perform the waiting. It tells the event loop, "I'm waiting on this operation; you can run something else until it's done." That's why async programs can handle many I/O-bound tasks efficiently using a single thread.
+
+
+`asyncio.to_thread()` in one sentence:
+    asyncio.to_thread() runs a blocking synchronous function in a separate thread so it doesn't block the async event loop.
+
+When to use `to_thread()`
+    Use it only when you're inside async code and need to call a blocking synchronous function, such as:
+        1] Docker SDK (container.wait(), container.logs())
+        2] File operations that don't have async APIs
+    If the library already provides an async API (e.g., await redis.get(), await session.execute(), await http_client.get()), don't use to_thread()—just await the async function directly.

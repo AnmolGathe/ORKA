@@ -1,0 +1,10 @@
+Detached Background Mode (Recommended)
+<!-- docker compose up -d -->
+Use code with caution.The -d (detached) flag launches the entire application stack in the background, instantly freeing up your terminal for other commands.
+
+Forced Build Mode.
+<!-- docker compose up --build -->
+Use code with caution.Instructs Docker Compose to rebuild the images before launching the containers. Use this if you have modified a service's underlying local Dockerfile or source code.
+
+we can combine both into single command as well.
+<!-- docker compose up --build -d -->

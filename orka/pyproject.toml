@@ -1,0 +1,22 @@
+[project]
+name = "orka"
+version = "0.1.0"
+description = "ORKA Distributed Execution Runtime Engine"
+requires-python = ">=3.12"
+
+dependencies = [
+    "fastapi",
+    "uvicorn[standard]",
+    "sqlalchemy",
+    "psycopg[binary]",
+    "asyncpg",
+    "redis",
+    "pydantic",
+    "pydantic-settings",
+    "alembic",
+    "structlog",
+    "docker",
+]
+
+[tool.setuptools]
+py-modules = []

@@ -1,0 +1,1 @@
+Alembic is a lightweight, open-source database migration tool specifically designed to be used with the SQLAlchemy Object-Relational Mapper (ORM) in Python.Think of it as Git for your database schema. It tracks the evolution of your database over time, allowing you to safely apply changes, track history, and roll back errors.

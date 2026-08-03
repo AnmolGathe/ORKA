@@ -1,0 +1,44 @@
+{
+  "name": "Diamond DAG Test",
+  "steps": [
+    {
+      "step_id": "step_1",
+      "workload_type": "HTTP_PROBE",
+      "parameters": {
+        "target": "https://openai.com"
+      },
+      "depends_on": []
+    },
+    {
+      "step_id": "step_2",
+      "workload_type": "HTTP_PROBE",
+      "parameters": {
+        "target": "https://google.com"
+      },
+      "depends_on": [
+        "step_1"
+      ]
+    },
+    {
+      "step_id": "step_3",
+      "workload_type": "HTTP_PROBE",
+      "parameters": {
+        "target": "https://github.com"
+      },
+      "depends_on": [
+        "step_1"
+      ]
+    },
+    {
+      "step_id": "step_4",
+      "workload_type": "HTTP_PROBE",
+      "parameters": {
+        "target": "https://stackoverflow.com"
+      },
+      "depends_on": [
+        "step_2",
+        "step_3"
+      ]
+    }
+  ]
+}
