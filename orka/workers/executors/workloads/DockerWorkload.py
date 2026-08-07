@@ -1,4 +1,5 @@
 from workers.planner.plan import ExecutionStep
+from workers.runtime.execution_context import ExecutionContext
 
 from workers.executors.docker_executor import DockerExecutor
 from workers.executors.models import DockerExecutionRequest
@@ -6,8 +7,8 @@ from workers.executors.workloads.workload import Workload
 
 import time
 
-class HTTPProbeWorkload(Workload):
-    """Workload implementation for HTTP probe jobs."""
+class DockerWorkload(Workload):
+    """Generic workload for executing Docker-based tools."""
 
     def __init__(self):
         # DockerExecutor performs the actual execution.
@@ -16,12 +17,12 @@ class HTTPProbeWorkload(Workload):
         # Stores the running container.
         self.container = None
 
-    async def execute(self, step: ExecutionStep):
+    async def execute(self, context: ExecutionContext, step: ExecutionStep):
 
         # Build Docker execution request from the Job.
         request = DockerExecutionRequest(
-            image="alpine:latest",
-            command=["sh", "-c", "echo 'Started'; sleep 10; echo 'Completed'"],
+            image = step.parameters.get("image",f"{step.workload_type}:latest"),
+            command=step.parameters["command"],
             )
 
         # Delegate execution to DockerExecutor.

@@ -1,6 +1,6 @@
 from dataclasses import dataclass, field
 from typing import Any
-from app.models.job import JobType
+
 
 @dataclass(slots=True, frozen=True)
 class ExecutionStep:
@@ -9,7 +9,7 @@ class ExecutionStep:
     """
 
     step_id: str
-    workload_type: JobType
+    workload_type: str
     parameters: dict[str, Any] = field(default_factory=dict)
     depends_on: list[str] = field(default_factory=list)
 

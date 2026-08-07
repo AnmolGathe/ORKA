@@ -25,8 +25,6 @@ class JobStatus(str, enum.Enum):
     CANCELLED = "CANCELLED"  # Execution Cancelled
     TIMED_OUT = "TIMED_OUT"  # Execution taking longer than allowed time
 
-class JobType(str, enum.Enum):
-    HTTP_PROBE = "HTTP_PROBE" # more can be added latter
 
 class Job(Base):
     __tablename__ = "jobs"

@@ -42,3 +42,30 @@
     }
   ]
 }
+
+
+
+
+
+eg2:
+
+
+
+
+{
+  "name": "Docker Workload Test",
+  "steps": [
+    {
+      "step_id": "step_1",
+      "workload_type": "alpine",
+      "parameters": {
+        "command": [
+          "sh",
+          "-c",
+          "echo 'Hello ORKA'; sleep 2; echo 'Execution Complete'"
+        ]
+      },
+      "depends_on": []
+    }
+  ]
+}

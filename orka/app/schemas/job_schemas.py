@@ -67,7 +67,7 @@ from pydantic import BaseModel, Field
 
 from datetime import datetime
 from uuid import UUID
-from app.models.job import JobStatus, JobType
+from app.models.job import JobStatus
 
 
 class JobStepRequest(BaseModel):
@@ -80,7 +80,7 @@ class JobStepRequest(BaseModel):
         description="Unique identifier for the workflow step."
     )
 
-    workload_type: JobType = Field(
+    workload_type: str = Field(
         ...,
         description="Type of workload/tool ORKA should execute."
     )

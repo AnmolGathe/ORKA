@@ -17,8 +17,6 @@ from prometheus_client import start_http_server
 from app.telemetry.logging import (configure_logging,get_logger)
 
 from workers.planner.planner_interface import ExecutionPlanner
-from workers.executors.bootstrap import bootstrap_workloads
-from workers.executors.registry import registry
 
 from workers.scheduler.DAG_scheduler import DAGScheduler
 
@@ -36,9 +34,9 @@ async def worker() -> None:
 
 
     planner = ExecutionPlanner()
-    execution_engine = ExecutionEngine(registry, DAGScheduler) # dependency injection
 
-    bootstrap_workloads()  # Register all supported workloads before consuming jobs.
+    execution_engine = ExecutionEngine(DAGScheduler) # dependency injection
+
     logger.info("Worker started")
 
     while True:
