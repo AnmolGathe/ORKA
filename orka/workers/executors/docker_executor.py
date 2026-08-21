@@ -1,4 +1,5 @@
 import asyncio
+from pathlib import Path
 
 import docker
 
@@ -14,14 +15,20 @@ class DockerExecutor(Executor):
         self.client = docker.from_env()
 
     async def create_container(self, request: DockerExecutionRequest):
+        
+        # Mount the workflow artifact directory into the container.
+        artifacts_path = Path(request.workspace_path) / "artifacts"
+        artifacts_path.mkdir(parents=True, exist_ok=True)
+
         # Launch a Docker container.
         return await asyncio.to_thread(
-            self.client.containers.run,
-            image=request.image,
-            command=request.command,
-            detach=True,
-            remove=False,
-        )
+                self.client.containers.run,
+                image=request.image,
+                command=request.command,
+                volumes={str(artifacts_path.resolve()): {"bind": "/workspace", "mode": "rw"}},
+                detach=True,
+                remove=False,
+                )
 
     async def wait(self, container, timeout_seconds: int) -> dict:
          # Wait for the container to finish execution.

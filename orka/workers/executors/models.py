@@ -14,6 +14,8 @@ class DockerExecutionRequest:
 
     image: str
     command: list[str]
+    workspace_path: str
+    step_id: str
     timeout_seconds: int = 30
 
 

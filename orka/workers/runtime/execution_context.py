@@ -1,6 +1,8 @@
 from dataclasses import dataclass, field
 from typing import Any
 
+from workers.executors.models import ExecutionResult
+
 
 @dataclass
 class ExecutionContext:
@@ -11,4 +13,6 @@ class ExecutionContext:
     across all workflow steps.
     """
 
-    artifacts: dict[str, Any] = field(default_factory=dict)
+    workspace_path: str
+    execution_results: dict[str, ExecutionResult] = field(default_factory=dict)
+    artifacts: dict[str, list[Any]] = field(default_factory=dict)

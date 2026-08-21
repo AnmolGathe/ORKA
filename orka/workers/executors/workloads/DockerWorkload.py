@@ -23,6 +23,8 @@ class DockerWorkload(Workload):
         request = DockerExecutionRequest(
             image = step.parameters.get("image",f"{step.workload_type}:latest"),
             command=step.parameters["command"],
+            workspace_path=context.workspace_path,
+            step_id=step.step_id,
             )
 
         # Delegate execution to DockerExecutor.

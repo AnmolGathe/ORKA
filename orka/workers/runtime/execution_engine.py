@@ -33,8 +33,11 @@ The Worker is responsible for:
         - Cancellation
         - Artifact passing
         """
+
+from pathlib import Path
+
 from workers.planner.plan import ExecutionPlan, ExecutionStep
-from workers.artifacts import persist_artifacts
+from workers.result_persistence import persist_artifacts
 from workers.runtime.execution_context import ExecutionContext
 
 from workers.executors.workloads.DockerWorkload import DockerWorkload        # as the runtime is DOcker
@@ -56,7 +59,7 @@ class ExecutionEngine:
         print(f"START  {step.step_id}  {start:.3f}")
         result = await workload.execute(context, step)
 
-        # Persist the artifacts produced by the workload execution.
+        # Persist the execution result.
         await persist_artifacts(job, result)
         finish = time.perf_counter()
         print(f"FINISH {step.step_id}  {finish:.3f}  Duration: {finish - start:.3f}s")
@@ -74,7 +77,8 @@ class ExecutionEngine:
 
         scheduler = self.scheduler_cls(plan)  # create new instance of scheduler everytime execute() is called
 
-        context = ExecutionContext()   # ExecutionContext instance
+        workspace_path = Path("workspace") / "jobs" / str(job.name)
+        context = ExecutionContext(workspace_path=str(workspace_path))   # ExecutionContext instance
                                         # Every step executed by this engine receives the same ExecutionContext instance so they can exchange data.
 
         results = []
@@ -90,9 +94,9 @@ class ExecutionEngine:
                 if isinstance(execution_result, Exception):
                     raise execution_result
 
-                step, artifact = execution_result
-                context.artifacts[step.step_id] = artifact # Store the step's execution result in the shared execution context.
-                results.append(artifact)
+                step, result = execution_result
+                context.execution_results[step.step_id] = result # Store the step's execution result in the shared execution context.
+                results.append(result)
                 scheduler.mark_completed(step.step_id)
                 
         print(f"Execution Time: {time.perf_counter() - engine_start:.3f}s")
