@@ -18,14 +18,21 @@ class DockerExecutor(Executor):
         
         # Mount the workflow artifact directory into the container.
         artifacts_path = Path(request.workspace_path) / "artifacts"
-        artifacts_path.mkdir(parents=True, exist_ok=True)
+        current_step_path = artifacts_path / request.step_id
+        current_step_path.mkdir(parents=True, exist_ok=True)
+        
+        # artifacts_path = Path(request.workspace_path) / "artifacts" / request.step_id
+        # artifacts_path.mkdir(parents=True, exist_ok=True)
 
         # Launch a Docker container.
         return await asyncio.to_thread(
                 self.client.containers.run,
                 image=request.image,
                 command=request.command,
-                volumes={str(artifacts_path.resolve()): {"bind": "/workspace", "mode": "rw"}},
+                volumes={                     # Every step can read upstream artifacts through /workspace/<step_id>/..., but can write only to its own artifact directory.
+                    str(artifacts_path.resolve()): {"bind": "/workspace", "mode": "ro"},                         
+                    str(current_step_path.resolve()): {"bind": f"/workspace/{request.step_id}", "mode": "rw"},
+                        },
                 detach=True,
                 remove=False,
                 )

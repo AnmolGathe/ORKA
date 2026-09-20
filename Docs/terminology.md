@@ -154,7 +154,7 @@ A Job is:
 
 ---
 
-# 🧩 Task
+# 🧩 Task/Workflow
 
 ## Definition
 
@@ -175,7 +175,7 @@ Tasks emerge when:
 Video Processing Pipeline
 ```
 
-### Tasks
+### Tasks/WorkFlow
 
 ```text
 Download Video

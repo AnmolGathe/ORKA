@@ -16,3 +16,4 @@ class ExecutionContext:
     workspace_path: str
     execution_results: dict[str, ExecutionResult] = field(default_factory=dict)
     artifacts: dict[str, list[Any]] = field(default_factory=dict)
+

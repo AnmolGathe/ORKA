@@ -59,8 +59,19 @@ class ExecutionEngine:
         print(f"START  {step.step_id}  {start:.3f}")
         result = await workload.execute(context, step)
 
+        print(f"{step.step_id} dependencies: {step.depends_on}")  # just check dependency.
+
+        for dependency_id in step.depends_on:
+            print(f"{step.step_id} <- {dependency_id}: "
+                  f"{context.artifacts.get(dependency_id, [])}")
+
+        # Collect files produced by the step and simply recodes the path in context.artifacts .
+        artifacts_path = Path(context.workspace_path) / "artifacts" / step.step_id
+        context.artifacts[step.step_id] = [ path for path in artifacts_path.iterdir() if path.is_file() ]
+        # print(f"Artifacts for {step.step_id}: {context.artifacts[step.step_id]}") # temp debug log
+
         # Persist the execution result.
-        await persist_artifacts(job, result)
+        await persist_artifacts(job, step.step_id, result)
         finish = time.perf_counter()
         print(f"FINISH {step.step_id}  {finish:.3f}  Duration: {finish - start:.3f}s")
         

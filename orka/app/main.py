@@ -23,6 +23,7 @@ from fastapi import FastAPI
 from app.api.health import router as health_router
 from app.core.config import settings
 from app.api.job_routes import router as job_router
+from app.api.plan_resolver_routes import router as plan_resolver_router
 from app.telemetry.logging import configure_logging, get_logger
 from app.api.metrics_routes import metrics_router
 
@@ -47,6 +48,7 @@ app = FastAPI(
 )
 
 app.include_router(health_router)
+app.include_router(plan_resolver_router)
 app.include_router(job_router)
 app.include_router(metrics_router)
 

@@ -44,6 +44,10 @@ class Settings(BaseSettings):
     # Application metadata
     APP_NAME: str = "ORKA"
 
+    # AI planning configuration
+    ORKA_AI_MODEL: str
+    ORKA_AI_API_KEY: str
+
     # PostgreSQL connection configuration
     POSTGRES_HOST: str
     POSTGRES_PORT: int
